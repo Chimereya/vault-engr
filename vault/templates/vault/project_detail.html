@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+<nav class="flex mb-5" aria-label="Breadcrumb">
+    <ol class="inline-flex items-center space-x-1 md:space-x-3 text-sm">
+        <li><a href="{% url 'dashboard' %}" class="text-gray-700 hover:text-green-600">Dashboard</a></li>
+        <li><span class="mx-2 text-gray-400">/</span></li>
+        <li class="text-gray-500 font-bold">{{ project.ref_number }}</li>
+    </ol>
+</nav>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="lg:col-span-1">
+        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+            <h2 class="text-xl font-bold text-gray-900 mb-4">Project Specifications</h2>
+            <ul class="space-y-3 text-sm">
+                <li><span class="text-gray-500">Name:</span> <br><strong>{{ project.name }}</strong></li>
+                <li><span class="text-gray-500">Location:</span> <br><strong>{{ project.location }}</strong></li>
+                <li><span class="text-gray-500">Lead Engineer:</span> <br><strong>{{ project.lead_engineer.get_full_name }}</strong></li>
+                <li><span class="text-gray-500">Status:</span> <br>
+                    <span class="px-2 py-1 text-xs font-semibold rounded bg-green-100 text-green-800">
+                        {{ project.get_status_display }}
+                    </span>
+                </li>
+            </ul>
+            <hr class="my-4">
+            <a href="/admin/vault/engineeringdocument/add/?project={{ project.id }}" 
+               class="block text-center bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition">
+                + Upload New Drawing
+            </a>
+        </div>
+    </div>
+
+    <div class="lg:col-span-2">
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+            <div class="bg-gray-50 px-6 py-4 border-b">
+                <h3 class="font-bold text-gray-800">Engineering Drawings & Files</h3>
+            </div>
+            <ul class="divide-y divide-gray-200">
+                {% for doc in documents %}
+                <li class="p-6 hover:bg-gray-50 flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-gray-100 rounded-lg mr-4">
+                            <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-900">{{ doc.title }}</p>
+                            <p class="text-xs text-gray-500">{{ doc.get_doc_type_display }} | Version: {{ doc.version }}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        {% if doc.is_approved %}
+                            <span class="text-green-600 flex items-center text-xs font-bold uppercase">
+                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                Approved
+                            </span>
+                        {% else %}
+                            <span class="text-yellow-600 text-xs font-bold uppercase italic underline">Pending Review</span>
+                        {% endif %}
+                        <a href="{{ doc.file.url }}" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium text-sm">Download</a>
+                    </div>
+                </li>
+                {% empty %}
+                <li class="p-10 text-center text-gray-400 italic">No documents uploaded for this project yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
