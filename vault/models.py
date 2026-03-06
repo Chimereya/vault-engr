@@ -1,6 +1,7 @@
 import uuid
 import os
 from django.db import models
+from django.utils import timezone
 from django.contrib.auth.models import User
 
 # Helper to organize file uploads by project and date
@@ -18,7 +19,7 @@ class Project(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     name = models.CharField(max_length=255)
-    ref_number = models.CharField(max_length=100, unique=True, help_text="e.g., NNPC/BN/2024/001")
+    ref_number = models.CharField(max_length=100, unique=True, blank=True)
     location = models.CharField(max_length=100, default="Benin City")
     lead_engineer = models.ForeignKey(User, on_delete=models.PROTECT, related_name='led_projects')
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='DESIGN')
@@ -31,6 +32,27 @@ class Project(models.Model):
 
     class Meta:
         ordering = ['-created_at']
+    
+    # Override save to auto-generate ref_number in the format NNPC/BN/YYYY/XXX
+    def save(self, *args, **kwargs):
+        if not self.ref_number:
+            year = timezone.now().year
+            prefix = f"NNPC/BN/{year}/"
+            
+            # Find the latest project number for this year
+            last_project = Project.objects.filter(ref_number__startswith=prefix).order_by('ref_number').last()
+            
+            if last_project:
+                # Extracting the last 3 digits, increment by 1
+                last_number = int(last_project.ref_number.split('/')[-1])
+                new_number = str(last_number + 1).zfill(3)
+            else:
+                # First project of the year (we're gonna automatically make it last project if there's no last project)
+                new_number = "001"
+            
+            self.ref_number = f"{prefix}{new_number}"
+        
+        super().save(*args, **kwargs)
 
 class EngineeringDocument(models.Model):
     DOC_TYPES = [
