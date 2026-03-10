@@ -33,7 +33,7 @@ class Project(models.Model):
     class Meta:
         ordering = ['-created_at']
     
-    # Override save func. to auto-generate ref_number in the format NNPC/BN/YYYY/XXX
+    # Here, I am auto-generating ref_number in the format NNPC/BN/YYYY/XXX
     def save(self, *args, **kwargs):
         if not self.ref_number:
             year = timezone.now().year
@@ -84,7 +84,7 @@ class EngineeringDocument(models.Model):
         return extension.lower()
 
 class AuditLog(models.Model):
-    """Tracks every time a file is viewed or changed—critical for NNPC accountability."""
+    """Tracks every time a file is viewed or changed—critical for the company accountability."""
     user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
     action = models.CharField(max_length=255)
     document = models.ForeignKey(EngineeringDocument, on_delete=models.SET_NULL, null=True)

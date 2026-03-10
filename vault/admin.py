@@ -1,7 +1,7 @@
 from django.contrib import admin
 from .models import Project, EngineeringDocument, AuditLog
 
-# This allows you to add documents while looking at a Project
+# This setting allows us to add documents while looking at a Project
 class DocumentInline(admin.TabularInline):
     model = EngineeringDocument
     extra = 1  # Number of empty slots for new uploads
