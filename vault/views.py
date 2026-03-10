@@ -1,6 +1,6 @@
 from django.views.generic import ListView, DetailView
 from django.contrib.auth.mixins import LoginRequiredMixin
-from .models import Project, EngineeringDocument
+from .models import Project, EngineeringDocument, AuditLog
 from django.db.models import Q
 
 class ProjectDashboardView(LoginRequiredMixin, ListView):
@@ -21,7 +21,7 @@ class ProjectDashboardView(LoginRequiredMixin, ListView):
             ).distinct() # Using distinct to avoid duplicates if multiple fields match
         return queryset
     
-    '''        Here, we're basically counting all documents across all projects where is_approved is False and 
+    ''' Here, we're basically counting all documents across all projects where is_approved is False and 
         passing that count to the template as pending_reviews. This allows us to display a notification badge 
         on the dashboard if there are any documents awaiting review.
           Additionally, we're also passing the search query back to the template so that it can be displayed in the search input field,
@@ -32,9 +32,30 @@ class ProjectDashboardView(LoginRequiredMixin, ListView):
         context['search_query'] = self.request.GET.get('q', '')
         return context
 
+
+
+def get_ip_address(request):
+    x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
+    if x_forwarded_for:
+        ip = x_forwarded_for.split(',')[0] 
+    else:
+        ip = request.META.get('REMOTE_ADDR')
+    return ip
+
 class ProjectDetailView(LoginRequiredMixin, DetailView):
     model = Project
     template_name = 'vault/project_detail.html'
+
+
+    def get(self, request, *args, **kwargs):
+        response = super().get(request, *args, **kwargs)
+        # Capture the audit trail
+        AuditLog.objects.create(
+            user=request.user,
+            action=f"Accessed Project Vault: {self.get_object().ref_number}",
+            ip_address=get_ip_address(request)
+        )
+        return response
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
