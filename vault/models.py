@@ -33,7 +33,7 @@ class Project(models.Model):
     class Meta:
         ordering = ['-created_at']
     
-    # Override save to auto-generate ref_number in the format NNPC/BN/YYYY/XXX
+    # Override save func. to auto-generate ref_number in the format NNPC/BN/YYYY/XXX
     def save(self, *args, **kwargs):
         if not self.ref_number:
             year = timezone.now().year
