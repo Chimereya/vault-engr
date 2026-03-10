@@ -1,15 +1,16 @@
 import os
 import django
 
-# Set up Django environment
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'core.settings')
-django.setup()
-
 from vault.models import Project
 from django.contrib.auth.models import User
 
+# Seting up Django environment
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'core.settings')
+django.setup()
+
+
 def seed_data():
-    print("Starting data seed...")
+    
     
     # Ensuring a superuser exists
     admin, created = User.objects.get_or_create(username='admin')
@@ -40,7 +41,7 @@ def seed_data():
         if created:
             print(f"- Created Project: {project.ref_number}")
 
-    print("Seed complete! Run 'python manage.py runserver' and check the dashboard.")
+    
 
 if __name__ == '__main__':
     seed_data()
