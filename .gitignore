@@ -31,3 +31,6 @@ coverage.xml
 .vscode/
 .idea/
 *.swp
+
+# Docker
+.dockerignore

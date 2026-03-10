@@ -87,8 +87,12 @@ class AuditLog(models.Model):
     """Tracks every time a file is viewed or changed—critical for the company accountability."""
     user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
     action = models.CharField(max_length=255)
+    ip_address = models.GenericIPAddressField(null=True, blank=True)
     document = models.ForeignKey(EngineeringDocument, on_delete=models.SET_NULL, null=True)
     timestamp = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ['-timestamp']
+
+    def __str__(self):
+        return f"{self.user} - {self.action} at {self.timestamp}"
