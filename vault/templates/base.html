@@ -26,8 +26,8 @@
     {% if user.is_authenticated %}
         <li>
             <span class="block py-2 px-3 text-green-300 md:p-0">
-                <span class="font-light text-xs block">Logged in as:</span>
-                {{ user.get_full_name|default:user.username }}
+                <span class="font-light text-xs block"></span>
+                Engr. {{ user.get_full_name|default:user.username }}
             </span>
         </li>
         <li>

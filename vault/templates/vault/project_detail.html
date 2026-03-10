@@ -16,7 +16,7 @@
             <ul class="space-y-3 text-sm">
                 <li><span class="text-gray-500">Name:</span> <br><strong>{{ project.name }}</strong></li>
                 <li><span class="text-gray-500">Location:</span> <br><strong>{{ project.location }}</strong></li>
-                <li><span class="text-gray-500">Lead Engineer:</span> <br><strong>{{ project.lead_engineer}}</strong></li>
+                <li><span class="text-gray-500">Lead Engineer:</span> <br><strong>Engr. {{ project.lead_engineer}}</strong></li>
                 <li><span class="text-gray-500">Status:</span> <br>
                     <span class="px-2 py-1 text-xs font-semibold rounded bg-green-100 text-green-800">
                         {{ project.get_status_display }}
