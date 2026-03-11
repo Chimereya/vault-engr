@@ -10,7 +10,7 @@ class ProjectDashboardView(LoginRequiredMixin, ListView):
 
     def get_queryset(self):
 
-        queryset = Project.objects.select_related('lead_engineer').all() # Optimized query to fetch lead engineer details along with projects
+        queryset = Project.objects.select_related('lead_engineer').all() 
         query = self.request.GET.get('q')
         if query:
             queryset = queryset.filter(
@@ -24,8 +24,8 @@ class ProjectDashboardView(LoginRequiredMixin, ListView):
     ''' Here, we're basically counting all documents across all projects where is_approved is False and 
         passing that count to the template as pending_reviews. This allows us to display a notification badge 
         on the dashboard if there are any documents awaiting review.
-          Additionally, we're also passing the search query back to the template so that it can be displayed in the search input field,
-            allowing users to see their current search term.'''
+        Additionally, we're also passing the search query back to the template so that it can be displayed in the search input field,
+        allowing users to see their current search term.'''
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['pending_reviews'] = EngineeringDocument.objects.filter(is_approved=False).count()
