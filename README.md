@@ -26,7 +26,7 @@ An Oil and Gas Engineering facility vault for managing engineering drawings, pro
 ## Local Setup
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/Chimereya/vault-engr.git](https://github.com/Chimereya/vault-engr.git)
+   git clone https://github.com/Chimereya/vault-engr.git
    cd nnpc-edms
 
 2. ## Launch with docker
@@ -38,6 +38,7 @@ An Oil and Gas Engineering facility vault for managing engineering drawings, pro
    docker-compose exec web python manage.py migrate
    docker-compose exec web python manage.py createsuperuser
    docker-compose exec web python seed_data.py
+
 
 
 
