@@ -34,8 +34,10 @@ An Oil and Gas Engineering facility vault for managing engineering drawings, pro
     docker-compose up --build
     
 3. ## Initialize database
+   ```bash
    docker-compose exec web python manage.py migrate
    docker-compose exec web python manage.py createsuperuser
    docker-compose exec web python seed_data.py
+
 
 
